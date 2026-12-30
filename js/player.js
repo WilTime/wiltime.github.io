@@ -6,45 +6,11 @@
 (function () {
   "use strict";
 
+  // Add only audio you created or have permission to publish.
+  // Filenames and capitalization must match the files in /music exactly.
   // Example:
-  // { title: "Heart-Shaped Box", artist: "Nirvana", src: "music/heart-shaped-box.mp3" }
-  var songs = [
-    {
-      title: "Aneurysm",
-      artist: "Nirvana",
-      scr: "music/aneurysm.mp3"
-    },
-    {
-      title: "Please Please Please Let Me Get What I Want",
-      artist: "Deftones",
-      scr: "music/Please-Please-Please-Let-Me-Get-What-I-Want.mp3"
-    },
-    {
-      title: "Black Hole Sun,
-      artist: "Soundgarden",
-      scr: "music/Black-Hole-Sun.mp3"
-    },
-    {
-      title: "Drain You",
-      artist: "Nirvana",
-      scr: "music/Drain-You.mp3"
-    },
-    {
-      title: "Sergeant Politeness",
-      artist: "Failure",
-      scr: "music/Sergeant-Politeness.mp3"
-    },
-    {
-      title: "When You Sleep",
-      artist: "My Bloody Valentine",
-      scr: "music/When-You-Sleep.mp3"
-    },
-    {
-      title: "Room",
-      artist: "Superheaven",
-      scr: "music/Superheaven.mp3"
-    },
-  ];
+  // { title: "My Song", artist: "Your Name", src: "music/my-song.mp3" }
+  var songs = [];
 
   var root = document.getElementById("wiltime-player");
   if (!root) return;
