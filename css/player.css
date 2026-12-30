@@ -1,354 +1,371 @@
-/* WilTime Radio - original styling inspired by early-2000s browser music players */
+/* WilTime Player - original HTML5 recreation of a compact early-2000s web jukebox */
+# wiltime-player {}
 #wiltime-player, #wiltime-player * { box-sizing: border-box; }
 
 #wiltime-player {
-  width: 510px;
-  max-width: 94%;
-  margin: 24px auto 28px;
-  color: #e8e8ec;
-  font-family: Verdana, Arial, sans-serif;
+  width: 709px;
+  max-width: 96%;
+  margin: 22px auto 26px;
+  color: #141820;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
   text-align: left;
 }
 
-#wiltime-player .radio-title {
-  margin: 0 0 17px;
-  color: #00ffd5;
-  font-size: clamp(22px, 4vw, 34px);
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  line-height: 1.15;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 0 6px rgba(0,255,213,.9), 0 0 14px rgba(0,255,213,.48);
-}
-
-#wiltime-player .radio-shell {
-  position: relative;
-  padding: 13px;
+#wiltime-player .wp-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 132px;
+  padding: 3px;
   overflow: hidden;
-  border: 1px solid rgba(0,255,213,.55);
-  border-radius: 13px;
+  border: 1px solid #78818d;
+  border-radius: 7px;
   background:
-    linear-gradient(145deg, rgba(28,18,42,.98), rgba(7,8,18,.98) 62%, rgba(12,27,29,.98));
-  box-shadow: 0 0 8px rgba(0,255,213,.13), 0 12px 30px rgba(0,0,0,.65);
+    linear-gradient(180deg, #f8f8f8 0%, #cbd0d7 13%, #919aa7 28%, #d4d8de 46%, #737d8a 64%, #dce0e5 82%, #858e9a 100%);
+  box-shadow:
+    0 2px 5px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 2px rgba(20,25,32,.45);
 }
 
-#wiltime-player .radio-shell:after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(0,255,213,.10);
-  border-radius: 9px;
-  pointer-events: none;
-}
-
-#wiltime-player .radio-info {
+#wiltime-player .wp-deck {
   position: relative;
-  min-height: 154px;
-  padding: 18px 13px 12px 160px;
-  border-radius: 9px 9px 3px 3px;
-  background: #020405;
-  box-shadow: inset 0 0 18px rgba(0,255,170,.07);
-}
-
-#wiltime-player .radio-label {
-  margin-bottom: 7px;
-  color: #00d9b8;
-  font-family: "Courier New", monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-#wiltime-player .radio-artist {
-  overflow: hidden;
-  color: #f0f0f0;
-  font-size: 18px;
-  font-weight: bold;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-shadow: 0 0 8px rgba(0,255,213,.22);
-}
-
-#wiltime-player .radio-song {
-  overflow: hidden;
-  margin-top: 5px;
-  color: #b7b7c0;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-#wiltime-player .radio-disk {
-  position: absolute;
-  z-index: 2;
-  top: 10px;
-  left: 13px;
-  width: 137px;
-  height: 137px;
-  overflow: hidden;
-  border: 3px solid #e8e8e8;
-  border-radius: 50%;
+  min-width: 0;
+  min-height: 124px;
+  padding: 5px 7px 4px;
+  border-right: 1px solid #5b6571;
   background:
-    repeating-radial-gradient(circle, #20232b 0, #20232b 3px, #414650 4px, #161920 6px);
-  box-shadow: 0 8px 22px rgba(0,0,0,.65), 0 0 12px rgba(0,255,213,.2);
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 1px, rgba(0,0,0,.025) 2px, transparent 3px),
+    linear-gradient(180deg, #bbc3cd 0%, #e4e6e9 23%, #9da6b1 52%, #d5d9de 76%, #a8b0ba 100%);
+  box-shadow: inset -1px 0 rgba(255,255,255,.7);
 }
 
-#wiltime-player .radio-disk.is-playing {
-  animation: wiltime-disc-spin 3.2s linear infinite;
-}
-
-#wiltime-player .radio-cover {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-#wiltime-player .radio-disc-hole {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 23px;
-  height: 23px;
-  transform: translate(-50%, -50%);
-  border: 5px solid rgba(245,245,245,.92);
-  border-radius: 50%;
-  background: #191b22;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.6);
-  pointer-events: none;
-}
-
-@keyframes wiltime-disc-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-#wiltime-player .radio-progress-wrap {
-  margin-top: 17px;
-}
-
-#wiltime-player .radio-progress {
-  display: block;
-  width: 100%;
-  height: 7px;
-  margin: 0;
-  appearance: none;
-  border: 0;
-  border-radius: 10px;
-  background: #454650;
-  cursor: pointer;
-}
-
-#wiltime-player .radio-progress::-webkit-slider-thumb {
-  width: 11px;
-  height: 11px;
-  appearance: none;
-  border: 1px solid #d5fff3;
-  border-radius: 50%;
-  background: #00e676;
-  box-shadow: 0 0 7px rgba(0,255,110,.7);
-}
-
-#wiltime-player .radio-progress::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
-  border: 1px solid #d5fff3;
-  border-radius: 50%;
-  background: #00e676;
-  box-shadow: 0 0 7px rgba(0,255,110,.7);
-}
-
-#wiltime-player .radio-progress:disabled {
-  cursor: default;
-  opacity: .5;
-}
-
-#wiltime-player .radio-time {
+#wiltime-player .wp-display {
+  position: relative;
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-top: 7px;
-  color: #aeb4b6;
+  height: 61px;
+  margin-right: 31px;
+  padding: 8px 8px 5px;
+  overflow: hidden;
+  border: 2px solid #4b5563;
+  border-radius: 7px;
+  color: #eef4fa;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0, rgba(255,255,255,.035) 1px, transparent 2px, transparent 3px),
+    linear-gradient(180deg, #253449 0%, #0d1a2a 50%, #1b2b40 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.95),
+    inset 0 0 0 1px rgba(139,165,190,.35),
+    0 1px 0 rgba(255,255,255,.8);
+}
+
+#wiltime-player .wp-readout {
+  min-width: 0;
+  flex: 1;
+  padding-right: 7px;
+}
+
+#wiltime-player .wp-track-title {
+  max-width: 100%;
+  overflow: hidden;
+  color: #f0f3f6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #000;
+}
+
+#wiltime-player .wp-time {
+  flex: 0 0 auto;
+  margin-top: -3px;
+  color: #f4f7fb;
   font-family: "Courier New", monospace;
-  font-size: 11px;
+  font-size: 25px;
+  line-height: 28px;
+  letter-spacing: -1.5px;
+  text-shadow: 0 1px 3px #000;
 }
 
-#wiltime-player .radio-controls {
+#wiltime-player .wp-eq {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  min-height: 82px;
-  margin-top: 12px;
-  padding: 10px;
-  border: 1px solid #41434e;
-  border-radius: 11px;
-  background: linear-gradient(180deg, #34343b, #1d1e25);
-  box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.09);
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 21px;
+  margin-top: 1px;
+  overflow: hidden;
 }
 
-#wiltime-player button {
-  font: inherit;
-  cursor: pointer;
+#wiltime-player .wp-eq span {
+  display: block;
+  flex: 1 1 3px;
+  min-width: 1px;
+  height: 3px;
+  background: linear-gradient(180deg, #dce9f5, #829bb6 70%, #e1e9f2);
+  opacity: .9;
+  box-shadow: 0 0 2px rgba(210,230,255,.25);
 }
 
-#wiltime-player .radio-control {
+#wiltime-player.is-playing .wp-eq span {
+  animation: wp-eq-bounce .42s infinite alternate ease-in-out;
+}
+#wiltime-player.is-playing .wp-eq span:nth-child(3n) { animation-delay: -.19s; }
+#wiltime-player.is-playing .wp-eq span:nth-child(4n) { animation-delay: -.31s; }
+#wiltime-player.is-playing .wp-eq span:nth-child(5n) { animation-delay: -.11s; }
+
+@keyframes wp-eq-bounce {
+  from { height: 3px; }
+  to { height: 16px; }
+}
+
+#wiltime-player .wp-options {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#wiltime-player .wp-option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 49px;
-  height: 49px;
+  width: 22px;
+  height: 19px;
   padding: 0;
-  border: 0;
+  border: 1px solid #737d89;
+  border-radius: 12px;
+  color: #3c4652;
+  background: linear-gradient(180deg, #f6f7f8, #a4acb7);
+  box-shadow: inset 0 1px 1px #fff, 0 1px 1px rgba(0,0,0,.5);
+  font: bold 13px Arial, sans-serif;
+  cursor: pointer;
+}
+#wiltime-player .wp-option:hover,
+#wiltime-player .wp-option[aria-pressed="true"] {
+  color: #123b77;
+  background: linear-gradient(180deg, #fff, #b3c9e6);
+}
+#wiltime-player button:focus-visible,
+#wiltime-player input:focus-visible {
+  outline: 2px solid #2d75c7;
+  outline-offset: 2px;
+}
+
+#wiltime-player .wp-scrub {
+  height: 14px;
+  margin: 5px 1px 4px;
+  padding: 4px 2px;
+  border-top: 1px solid rgba(255,255,255,.8);
+  border-bottom: 1px solid #79818c;
+}
+#wiltime-player .wp-scrub input {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid #858d98;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #606b78, #f2f4f6 55%, #7a8491);
+  cursor: pointer;
+}
+#wiltime-player .wp-scrub input::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  appearance: none;
+  border: 1px solid #505966;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f8f9fa, #c0c6ce 45%, #fafafa);
+  box-shadow: 0 1px 2px rgba(0,0,0,.55);
+}
+#wiltime-player .wp-scrub input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #505966;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f8f9fa, #c0c6ce 45%, #fafafa);
+  box-shadow: 0 1px 2px rgba(0,0,0,.55);
+}
+#wiltime-player .wp-scrub input:disabled { opacity: .55; cursor: default; }
+
+#wiltime-player .wp-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 1px;
+}
+#wiltime-player .wp-transport,
+#wiltime-player .wp-mute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #65707c;
   border-radius: 50%;
-  color: #bfc2c8;
-  background: transparent;
-  font-size: 27px;
-  text-shadow: 0 1px 2px #000;
-  transition: color .15s, transform .15s;
+  color: #26313d;
+  background: linear-gradient(145deg, #fff 0%, #d8dce1 34%, #8d97a4 72%, #f5f6f8 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 1px 2px rgba(0,0,0,.55);
+  font: bold 11px Arial, sans-serif;
+  text-shadow: 0 1px rgba(255,255,255,.65);
+  cursor: pointer;
+}
+#wiltime-player .wp-transport:hover,
+#wiltime-player .wp-mute:hover { filter: brightness(1.12); }
+#wiltime-player .wp-transport:active,
+#wiltime-player .wp-mute:active { background: linear-gradient(145deg, #8793a1, #e1e5e9); }
+#wiltime-player .wp-transport:disabled { opacity: .45; cursor: default; filter: none; }
+#wiltime-player #wp-play { font-size: 13px; }
+#wiltime-player .wp-control-gap { flex: 1 1 auto; min-width: 3px; }
+#wiltime-player .wp-mute {
+  width: 21px;
+  height: 21px;
+  font-size: 9px;
+}
+#wiltime-player .wp-mute[aria-pressed="true"] {
+  color: #a32626;
+  background: linear-gradient(145deg, #fff, #e0b5b5);
+}
+#wiltime-player .wp-volume {
+  width: 88px;
+  max-width: 28%;
+  height: 7px;
+  margin: 0 2px 0 0;
+  accent-color: #71849c;
+  cursor: pointer;
 }
 
-#wiltime-player .radio-control:hover {
-  color: #fff;
-  transform: scale(1.07);
+#wiltime-player .wp-status {
+  min-height: 12px;
+  padding: 1px 3px 0;
+  overflow: hidden;
+  color: #4a5663;
+  font: 9px "Courier New", monospace;
+  letter-spacing: .3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-#wiltime-player .radio-control:disabled {
-  opacity: .35;
-  cursor: default;
-  transform: none;
+#wiltime-player .wp-list-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 124px;
+  padding: 3px 5px 4px;
+  border-left: 1px solid rgba(255,255,255,.75);
+  background: linear-gradient(180deg, #e0e3e7, #aeb6c1 10%, #dce0e5 23%, #929daa 100%);
 }
 
-#wiltime-player .radio-control-main {
-  width: 62px;
-  height: 62px;
-  color: #fff;
-  background: linear-gradient(145deg, #26d86a, #11883e);
-  box-shadow: 0 0 13px rgba(29,185,84,.34), inset 0 1px rgba(255,255,255,.35);
-  font-size: 27px;
-}
-
-#wiltime-player .radio-control-main:hover {
-  color: #fff;
-  background: linear-gradient(145deg, #38ee7d, #159c4a);
-}
-
-#wiltime-player .radio-extras {
+#wiltime-player .wp-list-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
+  height: 17px;
+  padding: 0 4px;
+  color: #e8ebef;
+  background: linear-gradient(180deg, #657181, #354357);
+  border: 1px solid #647080;
+  border-radius: 3px 3px 0 0;
+  font: bold 9px Tahoma, sans-serif;
+  letter-spacing: 1.1px;
+  text-shadow: 0 1px 2px #111;
+}
+#wiltime-player .wp-list-title-right {
+  color: #aebdce;
+  font-size: 8px;
+  font-weight: normal;
 }
 
-#wiltime-player .radio-small-button {
-  padding: 6px 9px;
-  border: 1px solid rgba(0,255,213,.35);
-  border-radius: 4px;
-  color: #a8e9de;
-  background: #10191d;
-  font-family: "Courier New", monospace;
-  font-size: 10px;
-  letter-spacing: .5px;
+#wiltime-player .wp-list-toolbar,
+#wiltime-player .wp-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 13px;
+  padding: 0 4px;
+  color: #4f5c6e;
+  font: 8px "Courier New", monospace;
+  white-space: nowrap;
 }
 
-#wiltime-player .radio-small-button:hover,
-#wiltime-player .radio-small-button[aria-pressed="true"] {
-  color: #05120f;
-  background: #00d9b8;
-}
-
-#wiltime-player .radio-track-count {
-  color: #6fa99f;
-  font-family: "Courier New", monospace;
-  font-size: 10px;
-}
-
-#wiltime-player .radio-playlist {
-  margin-top: 8px;
-  padding: 8px;
-  border: 1px solid rgba(0,255,213,.25);
-  border-radius: 5px;
-  background: rgba(0,0,0,.52);
-}
-
-#wiltime-player .radio-playlist[hidden] {
-  display: none;
-}
-
-#wiltime-player .radio-playlist ol {
-  max-height: 145px;
+#wiltime-player .wp-playlist {
+  flex: 1 1 auto;
+  min-height: 76px;
+  max-height: 86px;
   overflow-y: auto;
   margin: 0;
-  padding: 0;
+  padding: 2px 3px;
+  border: 1px solid #182a43;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(180deg, #293d59, #1d2e47);
+  color: #b7cce5;
   list-style: none;
+  scrollbar-color: #aab4c1 #263b56;
+  scrollbar-width: thin;
 }
-
-#wiltime-player .radio-playlist li {
-  margin: 0;
-  padding: 0;
-}
-
-#wiltime-player .radio-playlist li button {
-  display: block;
+#wiltime-player .wp-playlist li { margin: 0; padding: 0; }
+#wiltime-player .wp-playlist button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   width: 100%;
-  padding: 7px 8px;
+  min-height: 15px;
+  padding: 1px 4px;
+  overflow: hidden;
   border: 0;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  color: #c5d5d2;
+  color: #b8cce4;
   background: transparent;
-  font-family: "Courier New", monospace;
-  font-size: 11px;
+  font: 10px Tahoma, Verdana, sans-serif;
   text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#wiltime-player .wp-playlist button:before {
+  content: "›";
+  flex: 0 0 8px;
+  color: #93abc7;
+  font-weight: bold;
+}
+#wiltime-player .wp-playlist button:hover {
+  color: #fff;
+  background: rgba(130,166,210,.22);
+}
+#wiltime-player .wp-playlist button.current {
+  color: #fff;
+  background: #101f3a;
+  box-shadow: inset 0 0 0 1px rgba(163,193,228,.22);
+}
+#wiltime-player .wp-playlist button.current:before {
+  content: "▶";
+  color: #fff;
+  font-size: 8px;
+}
+#wiltime-player .wp-empty {
+  padding: 17px 7px !important;
+  color: #c4d2e1;
+  font: 10px Tahoma, sans-serif;
+  line-height: 1.4;
 }
 
-#wiltime-player .radio-playlist li button:hover {
-  color: #00ffd5;
-  background: rgba(0,255,213,.08);
-}
-
-#wiltime-player .radio-playlist li button.current {
-  color: #00ffd5;
-  background: rgba(0,255,213,.12);
-}
-
-#wiltime-player .radio-empty {
-  padding: 12px 7px !important;
-  color: #8d9996;
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-#wiltime-player .radio-status {
-  min-height: 17px;
-  margin-top: 8px;
-  color: #76a59a;
-  font-family: "Courier New", monospace;
-  font-size: 10px;
-  text-align: center;
-}
-
-@media (max-width: 430px) {
-  #wiltime-player .radio-shell { padding: 9px; }
-  #wiltime-player .radio-info {
-    min-height: 136px;
-    padding: 15px 9px 10px 123px;
-  }
-  #wiltime-player .radio-disk {
-    top: 12px;
-    left: 9px;
-    width: 105px;
-    height: 105px;
-  }
-  #wiltime-player .radio-artist { font-size: 15px; }
-  #wiltime-player .radio-song { font-size: 11px; }
-  #wiltime-player .radio-controls { gap: 8px; }
-  #wiltime-player .radio-control { width: 43px; height: 43px; font-size: 23px; }
-  #wiltime-player .radio-control-main { width: 56px; height: 56px; }
+@media (max-width: 620px) {
+  #wiltime-player .wp-frame { grid-template-columns: 1fr; }
+  #wiltime-player .wp-deck { border-right: 0; border-bottom: 1px solid #68727f; }
+  #wiltime-player .wp-list-panel { border-left: 0; border-top: 1px solid rgba(255,255,255,.8); }
+  #wiltime-player .wp-playlist { min-height: 78px; max-height: 125px; }
+  #wiltime-player .wp-display { margin-right: 31px; }
+  #wiltime-player .wp-volume { max-width: 35%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #wiltime-player .radio-disk.is-playing { animation: none; }
-  #wiltime-player .radio-control { transition: none; }
+  #wiltime-player .wp-eq span { animation: none !important; }
 }
