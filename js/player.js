@@ -62,6 +62,7 @@
   }
 
   function renderPlaylist() {
+    document.getElementById("wmp-track-count").textContent = tracks.length + (tracks.length === 1 ? " TRACK" : " TRACKS");
     while (playlist.firstChild) playlist.removeChild(playlist.firstChild);
 
     if (!tracks.length) {
