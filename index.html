@@ -65,43 +65,63 @@
     <p align="center"><br />
     </p>
         <section id="wiltime-player" aria-label="WilTime music player">
-      <h2 class="radio-title">early 2000s radio</h2>
-      <div class="radio-shell">
-        <div class="radio-info">
-          <div class="radio-label">NOW PLAYING</div>
-          <div id="radio-artist" class="radio-artist">WILTIME RADIO</div>
-          <div id="radio-song" class="radio-song">Add your own songs to the playlist</div>
-          <div class="radio-progress-wrap">
-            <input id="radio-progress" class="radio-progress" type="range" min="0" max="1000" value="0" disabled="disabled" aria-label="Song progress" />
-            <div class="radio-time">
-              <span id="radio-current-time">0:00</span>
-              <span id="radio-duration">0:00</span>
+      <div class="wp-frame">
+        <div class="wp-deck">
+          <div class="wp-display">
+            <div class="wp-readout">
+              <div id="wp-track-title" class="wp-track-title">Current Selection</div>
+              <div class="wp-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
+            <div id="wp-time" class="wp-time">00:00</div>
+          </div>
+
+          <div class="wp-options">
+            <button id="wp-repeat" class="wp-option" type="button" aria-label="Repeat off" aria-pressed="false" title="Repeat">↻</button>
+            <button id="wp-shuffle" class="wp-option" type="button" aria-label="Random off" aria-pressed="false" title="Random play">✣</button>
+          </div>
+
+          <div class="wp-scrub">
+            <input id="wp-progress" type="range" min="0" max="1000" value="0" disabled="disabled" aria-label="Track position" />
+          </div>
+
+          <div class="wp-controls">
+            <button id="wp-prev" class="wp-transport" type="button" aria-label="Previous track" disabled="disabled">|◀</button>
+            <button id="wp-stop" class="wp-transport" type="button" aria-label="Stop" disabled="disabled">■</button>
+            <button id="wp-play" class="wp-transport" type="button" aria-label="Play" disabled="disabled">▶</button>
+            <button id="wp-next" class="wp-transport" type="button" aria-label="Next track" disabled="disabled">▶|</button>
+            <span class="wp-control-gap"></span>
+            <button id="wp-mute" class="wp-mute" type="button" aria-label="Mute" aria-pressed="false">◖))</button>
+            <input id="wp-volume" class="wp-volume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="Volume" />
+          </div>
+
+          <div id="wp-status" class="wp-status" role="status" aria-live="polite">PLAYER READY</div>
+        </div>
+
+        <div class="wp-list-panel">
+          <div class="wp-list-title">
+            <span>WILTIME PLAYER</span>
+            <span class="wp-list-title-right">PLAYLIST</span>
+          </div>
+          <div class="wp-list-toolbar">
+            <span id="wp-track-count">0 TRACKS</span>
+            <span>CLICK A TRACK TO PLAY</span>
+          </div>
+          <ol id="wp-playlist" class="wp-playlist">
+            <li class="wp-empty">Playlist is empty. Add tracks in js/player.js.</li>
+          </ol>
+          <div class="wp-list-footer">
+            <span>MP3 / HTML5 AUDIO</span>
+            <span id="wp-playlist-position">-- / --</span>
           </div>
         </div>
-        <div id="radio-disk" class="radio-disk" aria-hidden="true">
-          <img id="radio-cover" class="radio-cover" src="" alt="" style="display:none;" />
-          <span class="radio-disc-hole"></span>
-        </div>
-        <div class="radio-controls">
-          <button id="radio-prev" class="radio-control" type="button" aria-label="Previous song" disabled="disabled">|◀</button>
-          <button id="radio-play" class="radio-control radio-control-main" type="button" aria-label="Play" disabled="disabled">▶</button>
-          <button id="radio-next" class="radio-control" type="button" aria-label="Next song" disabled="disabled">▶|</button>
-        </div>
-        <div class="radio-extras">
-          <div>
-            <button id="radio-shuffle" class="radio-small-button" type="button" aria-pressed="false" disabled="disabled">SHUFFLE</button>
-            <button id="radio-repeat" class="radio-small-button" type="button" aria-pressed="false" disabled="disabled">REPEAT: OFF</button>
-          </div>
-          <button id="radio-playlist-toggle" class="radio-small-button" type="button" aria-expanded="false" aria-controls="radio-playlist">PLAYLIST ▼</button>
-        </div>
-        <div id="radio-playlist" class="radio-playlist" hidden="hidden">
-          <ol id="radio-playlist-items"></ol>
-        </div>
-        <div id="radio-track-count" class="radio-track-count">0 TRACKS</div>
-        <div id="radio-status" class="radio-status" role="status" aria-live="polite">RADIO READY</div>
       </div>
-      <audio id="radio-audio" preload="metadata"></audio>
+      <audio id="wp-audio" preload="metadata"></audio>
     </section>
 
 
