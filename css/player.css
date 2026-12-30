@@ -1,0 +1,321 @@
+/* WilTime Media Player - a little early-2000s desktop-player nostalgia */
+#wiltime-player, #wiltime-player * { box-sizing: border-box; }
+
+#wiltime-player {
+  width: 560px;
+  max-width: 94%;
+  margin: 18px auto 24px auto;
+  padding: 5px;
+  color: #111;
+  background: #c6c6c6;
+  border: 2px outset #eeeeee;
+  box-shadow: 2px 2px 0 #333;
+  font: 11px Tahoma, Verdana, Arial, sans-serif;
+  text-align: left;
+}
+
+#wiltime-player .wmp-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 23px;
+  padding: 3px 7px;
+  color: #fff;
+  background: linear-gradient(90deg, #102d50, #3976aa);
+  font-weight: bold;
+  letter-spacing: .3px;
+}
+
+#wiltime-player .wmp-titlebar-name:before {
+  content: "◈ ";
+  color: #9de7ef;
+}
+
+#wiltime-player .wmp-version {
+  color: #d7e8f7;
+  font-size: 10px;
+  font-weight: normal;
+}
+
+#wiltime-player .wmp-inner {
+  padding: 7px;
+  background: #c6c6c6;
+}
+
+#wiltime-player .wmp-display {
+  display: flex;
+  gap: 9px;
+  min-height: 112px;
+  padding: 8px;
+  background: #101714;
+  border: 2px inset #888;
+}
+
+#wiltime-player .wmp-artbox {
+  position: relative;
+  flex: 0 0 94px;
+  width: 94px;
+  height: 94px;
+  overflow: hidden;
+  background: #050807;
+  border: 1px solid #53675b;
+}
+
+#wiltime-player .wmp-disc {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  top: 10px;
+  left: 10px;
+  border-radius: 50%;
+  border: 1px solid #8da49a;
+  background: repeating-radial-gradient(circle, #1d2923 0, #1d2923 3px, #35463b 4px, #121b16 6px);
+  box-shadow: 0 0 8px #31513a;
+}
+
+#wiltime-player .wmp-disc:after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 29px;
+  left: 29px;
+  border-radius: 50%;
+  background: #a4b7aa;
+  border: 3px solid #25332a;
+}
+
+#wiltime-player .wmp-art {
+  display: block;
+  width: 94px;
+  height: 94px;
+  object-fit: cover;
+}
+
+#wiltime-player .wmp-now {
+  min-width: 0;
+  flex: 1;
+  color: #8dfc92;
+  font-family: "Courier New", monospace;
+}
+
+#wiltime-player .wmp-caption {
+  margin-bottom: 5px;
+  color: #7c9a83;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+#wiltime-player .wmp-track-title {
+  overflow: hidden;
+  color: #b5ff9b;
+  font-size: 15px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 5px #3a9c45;
+}
+
+#wiltime-player .wmp-track-artist {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #75cba0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#wiltime-player .wmp-marquee {
+  display: block;
+  width: 100%;
+  height: 15px;
+  margin-top: 6px;
+  color: #a0c9a7;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 9px;
+}
+
+#wiltime-player .wmp-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 19px;
+  margin-top: 4px;
+  padding: 2px 0;
+}
+
+#wiltime-player .wmp-eq span {
+  display: block;
+  width: 5px;
+  height: 3px;
+  background: #438d54;
+}
+
+#wiltime-player.is-playing .wmp-eq span {
+  animation: wmp-equalize .55s infinite ease-in-out alternate;
+}
+
+#wiltime-player.is-playing .wmp-eq span:nth-child(2n) { animation-delay: -.25s; }
+#wiltime-player.is-playing .wmp-eq span:nth-child(3n) { animation-delay: -.4s; }
+#wiltime-player.is-playing .wmp-eq span:nth-child(4n) { animation-delay: -.1s; }
+
+@keyframes wmp-equalize {
+  from { height: 3px; }
+  to { height: 15px; }
+}
+
+#wiltime-player .wmp-time-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 1px 7px;
+  color: #222;
+  font: 10px "Courier New", monospace;
+}
+
+#wiltime-player input[type="range"] {
+  min-width: 0;
+  accent-color: #287e45;
+}
+
+#wiltime-player .wmp-seek {
+  flex: 1;
+  height: 13px;
+}
+
+#wiltime-player .wmp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0 7px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #999;
+}
+
+#wiltime-player button {
+  min-height: 25px;
+  padding: 3px 9px;
+  color: #111;
+  background: #d4d0c8;
+  border: 2px outset #f5f5f5;
+  border-radius: 0;
+  font: bold 11px Tahoma, Verdana, sans-serif;
+  cursor: pointer;
+}
+
+#wiltime-player button:active,
+#wiltime-player button.active {
+  border-style: inset;
+  background: #bcb8b0;
+}
+
+#wiltime-player button:disabled {
+  color: #888;
+  cursor: default;
+}
+
+#wiltime-player .wmp-play {
+  min-width: 58px;
+  color: #064d1e;
+}
+
+#wiltime-player .wmp-spacer {
+  flex: 1;
+}
+
+#wiltime-player .wmp-volume {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #222;
+  white-space: nowrap;
+}
+
+#wiltime-player .wmp-volume input {
+  width: 76px;
+}
+
+#wiltime-player .wmp-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 1px 0 7px;
+}
+
+#wiltime-player .wmp-tools button {
+  min-height: 21px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+#wiltime-player .wmp-playlist {
+  padding: 5px;
+  background: #ece9e1;
+  border: 2px inset #999;
+}
+
+#wiltime-player .wmp-playlist-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: #333;
+  font-weight: bold;
+}
+
+#wiltime-player .wmp-playlist ol {
+  min-height: 39px;
+  max-height: 116px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 2px 4px;
+  background: #fff;
+  border: 1px solid #999;
+  list-style: none;
+}
+
+#wiltime-player .wmp-playlist li {
+  margin: 0;
+  padding: 0;
+}
+
+#wiltime-player .wmp-playlist li button {
+  display: block;
+  width: 100%;
+  min-height: 21px;
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: normal;
+}
+
+#wiltime-player .wmp-playlist li button:hover {
+  background: #dce8f4;
+}
+
+#wiltime-player .wmp-playlist li button.current {
+  color: #fff;
+  background: #244e78;
+}
+
+#wiltime-player .wmp-empty {
+  padding: 9px 5px !important;
+  color: #555;
+  font-style: italic;
+}
+
+#wiltime-player .wmp-status {
+  min-height: 17px;
+  padding: 4px 2px 0;
+  color: #444;
+  font-size: 10px;
+}
+
+@media (max-width: 430px) {
+  #wiltime-player .wmp-display { gap: 6px; padding: 5px; }
+  #wiltime-player .wmp-artbox, #wiltime-player .wmp-art { width: 76px; height: 76px; flex-basis: 76px; }
+  #wiltime-player .wmp-disc { width: 58px; height: 58px; top: 8px; left: 8px; }
+  #wiltime-player .wmp-disc:after { top: 22px; left: 22px; }
+  #wiltime-player .wmp-track-title { font-size: 12px; }
+  #wiltime-player .wmp-volume input { width: 55px; }
+}
