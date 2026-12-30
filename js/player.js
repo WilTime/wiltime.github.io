@@ -10,7 +10,34 @@
   // Filenames and capitalization must match the files in /music exactly.
   // Example:
   // { title: "My Song", artist: "Your Name", src: "music/my-song.mp3" }
-  var songs = [];
+  // Your cover recordings. Keep filenames exactly as they appear in /music.
+  var songs = [
+    {
+      title: "Aneurysm",
+      artist: "Nirvana (cover)",
+      src: "music/Aneurysm.mp3"
+    },
+    {
+      title: "Please Please Please Let Me Get What I Want",
+      artist: "Deftones (cover)",
+      src: "music/Please Please Please Let Me Get What I Want.mp3"
+    },
+    {
+      title: "Sergeant Politeness",
+      artist: "Failure (cover)",
+      src: "music/Sergeant Politeness.mp3"
+    },
+    {
+      title: "When You Sleep",
+      artist: "My Bloody Valentine (cover)",
+      src: "music/When You Sleep.mp3"
+    },
+    {
+      title: "Room",
+      artist: "Superheaven (cover)",
+      src: "music/Superheaven.mp3"
+    }
+  ];
 
   var root = document.getElementById("wiltime-player");
   if (!root) return;
